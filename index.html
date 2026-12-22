@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2c5a4c" />
+  <title>Margin of Error</title>
+  <meta name="description" content="Find the door. The artist would rather you didn’t. A mean little platform game in a notebook." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Margin of Error" />
+  <meta property="og:description" content="Find the door. The artist would rather you didn’t." />
+  <meta property="og:image" content="https://thomasveit89.github.io/margin-of-error/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23fbf8ee'/><path d='M7 7l18 18M25 7L7 25' stroke='%23cf2e3c' stroke-width='4' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+  <canvas id="game" role="img" aria-label="A stick figure platform game drawn in a notebook"></canvas>
+
+  <div id="tools">
+    <button id="levels" type="button">Levels</button>
+    <button id="restart" type="button" aria-label="Restart level">Restart</button>
+    <button id="mute" type="button" aria-pressed="false">Sound on</button>
+  </div>
+
+  <p id="rotate">Turn your phone sideways for a bigger page</p>
+
+  <div id="touch" hidden>
+    <div class="pad">
+      <button type="button" data-key="left" aria-label="Left">←</button>
+      <button type="button" data-key="right" aria-label="Right">→</button>
+    </div>
+    <button type="button" data-key="jump" aria-label="Jump">Jump</button>
+  </div>
+
+  <section id="title" class="card">
+    <h1>Margin of Error</h1>
+    <p>Find the door. The artist would rather you didn’t.</p>
+    <button id="start" type="button">Start</button>
+    <button id="choose" class="plain" type="button">Choose a level</button>
+    <p class="keys for-keys">Arrow keys or A/D to run, Space to jump, R to restart</p>
+    <p class="keys for-touch">Run with your left thumb, jump with your right</p>
+  </section>
+
+  <section id="end" class="card" hidden>
+    <h1 id="ending"></h1>
+    <p id="verdict"></p>
+    <p id="twist" hidden></p>
+    <button id="again" type="button">Play again</button>
+  </section>
+
+  <section id="menu" class="card" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+    <h1 id="menu-title">Levels</h1>
+    <div id="books"></div>
+    <button id="close" class="plain" type="button">Back</button>
+  </section>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
