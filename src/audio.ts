@@ -59,8 +59,9 @@ const sounds: Record<Exclude<Sound, `note${number}`>, () => void> = {
   erase: () => [0, 0.1, 0.2].forEach((d) => scratch(900, 0.1, 0.3, d)),
   thud: () => { tone(130, 45, 0.18, 'sine', 0.35); scratch(250, 0.08, 0.3) },
   run: () => [0, 1, 2, 3, 4, 5].forEach((i) => tone(500 + (i % 2) * 160, 400, 0.05, 'square', 0.04, i * 0.09)),
-  shout: () => { tone(620, 940, 0.16, 'square', 0.06); tone(940, 780, 0.2, 'square', 0.05, 0.16) },
-  boing: () => tone(180, 900, 0.3, 'sine', 0.2),
+  // Heard on every jump in level 22, so it has to stay gentle: two soft toy-piano notes.
+  shout: () => { tone(392, 388, 0.14, 'sine', 0.08); tone(523, 518, 0.22, 'sine', 0.07, 0.09) },
+  boing: () => tone(160, 420, 0.22, 'sine', 0.12),
   flag: () => tone(660, 990, 0.2),
   flip: () => { tone(120, 700, 0.6, 'sine', 0.15); scratch(1400, 0.6, 0.18) },
 }
